@@ -168,12 +168,20 @@ artDrag.addEventListener('pointercancel',stopArtworkDrag);
 (function(){
  const dialog=document.getElementById('dl');
  if(!dialog)return;
+
+ // extra.js replaces the dialog contents, so restore the HTML structure here.
+ dialog.innerHTML =
+   '<div class="art-drag" title="Drag to move this artwork window">⠿  MOVE</div>' +
+   '<button aria-label="Close" class="art-close" type="button">×</button>' +
+   '<img alt="">' +
+   '<div class="art-info"><h3 id="art-title"></h3><p id="art-type"></p><p id="art-description"></p></div>';
+
  const drag=dialog.querySelector('.art-drag');
  const close=dialog.querySelector('.art-close');
  const image=dialog.querySelector('img');
- const titleNode=document.getElementById('art-title');
- const typeNode=document.getElementById('art-type');
- const descNode=document.getElementById('art-description');
+ const titleNode=dialog.querySelector('#art-title');
+ const typeNode=dialog.querySelector('#art-type');
+ const descNode=dialog.querySelector('#art-description');
 
  function openArt(img){
    const figure=img.closest('figure');
@@ -192,6 +200,8 @@ artDrag.addEventListener('pointercancel',stopArtworkDrag);
    dialog.style.transform='translate(-50%,-50%)';
    if(!dialog.open) dialog.showModal();
  }
+
+ // Remove click handlers assigned by extra.js, then use this popup controller.
  document.querySelectorAll('.z,.hero img').forEach(img=>{
    img.onclick=null;
    img.addEventListener('click',()=>openArt(img));
